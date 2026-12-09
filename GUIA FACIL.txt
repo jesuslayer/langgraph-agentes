@@ -1,0 +1,97 @@
+==============================
+  AGENTES  -  GUIA FACIL
+==============================
+
+
+▶ USARLO EN 3 PASOS
+
+  1. Doble clic en  "Agentes LangGraph"  (escritorio)
+  2. Arriba, botón  "Iniciar LM Studio"  → espera 30 segundos
+  3. Escribe abajo y pulsa Enter
+
+  Listo. Todo funciona sin internet.
+
+
+------------------------------
+★ QUÉ AGENTE ELEGIR  (menú de arriba)
+
+  • agente_herramientas → cuentas, unidades, la fecha
+  • agente_simple       → charla normal
+  • agente_equipo       → dale un tema y te escribe un guion de video
+
+
+------------------------------
+✚ CREAR TU PROPIO AGENTE  (cuando quieras)
+
+  1. Abre la carpeta  "agentes"
+  2. Copia  "plantilla_agente.py"  y ponle otro nombre
+  3. Ábrelo y cambia la frase "Describe aquí el rol..."
+     ej:  "Eres un experto en mecánica que explica fácil"
+  4. En la app pulsa  "Recargar agentes"  → ya sale en el menú
+
+
+------------------------------
+? SI ALGO FALLA
+
+  • "No se pudo conectar"   → pulsa "Iniciar LM Studio" y espera
+  • Va lento                → normal en el primer mensaje
+  • Empezar de cero         → botón "Nueva conversación"
+
+
+------------------------------
+🖥 AGENTES GRANDES Y EQUIPOS  (LangGraph Studio)
+
+  Sirve para ver por dentro un agente grande:
+  qué pasó en cada paso, volver atrás y repetir.
+
+  1. En la app pulsa  "Abrir LangGraph Studio"
+  2. Lee el aviso y pulsa  Sí
+  3. Se abre la web → entra con tu cuenta gratis de LangChain
+
+  Tus agentes se quedan en tu PC.
+  Para cerrarlo: cierra la ventana negra.
+
+  💡 Para equipos grandes usa un modelo más listo:
+     en LM Studio carga  "qwen3.5-35b-a3b"  (ya lo tienes).
+     Es más lento pero se equivoca menos.
+
+
+------------------------------
+🌐 USAR CLAUDE (por internet, más listo)
+
+  Ojo: cuesta dinero (pagas lo que usas).
+
+  UNA SOLA VEZ:
+  1. Entra en  console.anthropic.com  → crea una "API key"
+     (es una clave larga que empieza por  sk-ant- )
+  2. Abre  "env.ejemplo"  con el Bloc de notas
+  3. Cambia estas 2 líneas:
+       PROVEEDOR=anthropic
+       ANTHROPIC_API_KEY=pega-aquí-tu-clave
+  4. Archivo → Guardar como
+       Nombre:  .env
+       Tipo:    Todos los archivos
+     (en esta misma carpeta)
+
+  CADA VEZ QUE LO USES:
+  1. Abre la app
+  2. Pulsa  "Permitir internet"  → Sí
+  3. Pulsa  "Recargar agentes"
+  4. Escribe como siempre
+
+  VOLVER AL MODO SIN INTERNET:
+  • Abre ".env" y cambia a  PROVEEDOR=lmstudio
+  • Pulsa  "Bloquear internet"  y luego  "Recargar agentes"
+
+  ⚠ Nunca compartas tu clave ni el archivo ".env".
+
+
+------------------------------
+🔒 TU PRIVACIDAD
+
+  Nada sale de tu PC.
+  Candado verde arriba a la derecha = sin internet.
+  Solo se abre si TÚ pulsas "Permitir internet".
+
+
+(Los detalles técnicos están en "zz_detalles_tecnicos.md". No hace falta leerlos.)

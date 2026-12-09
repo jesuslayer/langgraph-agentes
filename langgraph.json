@@ -1,0 +1,8 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "agente_simple": "./agentes/agente_simple.py:graph",
+    "agente_herramientas": "./agentes/agente_herramientas.py:graph",
+    "agente_equipo": "./agentes/agente_equipo.py:graph"
+  }
+}
