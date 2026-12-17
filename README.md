@@ -1,88 +1,92 @@
-# Agentes LangGraph (locales)
+**English** | [Español](README.es.md)
 
-Pequeño kit para probar agentes de IA hechos con LangGraph que usan un modelo local de LM Studio, con una app de ventana, chat en consola y un bloqueo de internet activado por defecto.
+# LangGraph Agents (local)
 
-## ¿Quién puede usarlo?
+A small kit for trying out AI agents built with LangGraph that use a local LM Studio model, with a windowed app, a console chat and an internet block enabled by default.
 
-Cualquiera con **Windows** y **LM Studio** instalado con un modelo descargado (se recomienda `qwen/qwen3.5-9b`), y un equipo capaz de ejecutar ese modelo. Funciona sin internet una vez instalado todo. Nivel: **Básico** para usarlo; **Intermedio** para la instalación inicial, porque hay que preparar la carpeta `python` (ver Instalación).
+The app interface and some guides are in Spanish.
 
-## Requisitos
+## Who can use it?
 
-- Windows (los lanzadores son `.bat` y `.ps1`; el código usa `CREATE_NO_WINDOW`, propio de Windows).
-- [LM Studio](https://lmstudio.ai) con un modelo descargado. El script `Iniciar LM Studio.bat` carga `qwen/qwen3.5-9b` (y deja comentada la línea para `qwen/qwen3.5-35b-a3b`, para agentes grandes).
-- Python. La documentación del proyecto habla de un Python 3.13 propio; otras versiones no se han verificado.
-- Las librerías de `requirements.txt` (versiones fijadas; incluye `langgraph`, `langchain-openai`, `langchain-anthropic`, `langgraph-cli`, etc.).
-- Opcional: una clave de API de Anthropic, solo si quieres usar Claude en vez del modelo local (cuesta dinero y necesita internet).
+Anyone with **Windows** and **LM Studio** installed with a downloaded model (`qwen/qwen3.5-9b` is recommended), and a machine able to run that model. It works without internet once everything is installed. Level: **Basic** to use it; **Intermediate** for the initial installation, because you have to prepare the `python` folder (see Installation).
 
-## Instalación
+## Requirements
 
-Los `.bat` y la app esperan un Python **dentro de una carpeta llamada `python` junto a los archivos**, es decir, `python\python.exe` (y `python\pythonw.exe` para el firewall). Esa carpeta no está en el repositorio. Dos formas de resolverlo:
+- Windows (the launchers are `.bat` and `.ps1`; the code uses `CREATE_NO_WINDOW`, which is Windows-specific).
+- [LM Studio](https://lmstudio.ai) with a downloaded model. The `Iniciar LM Studio.bat` script loads `qwen/qwen3.5-9b` (and leaves the line for `qwen/qwen3.5-35b-a3b` commented out, for large agents).
+- Python. The project documentation refers to its own Python 3.13; other versions have not been verified.
+- The libraries in `requirements.txt` (pinned versions; includes `langgraph`, `langchain-openai`, `langchain-anthropic`, `langgraph-cli`, etc.).
+- Optional: an Anthropic API key, only if you want to use Claude instead of the local model (it costs money and needs internet).
 
-### Opción A: crear la carpeta `python` (no hay que cambiar nada)
+## Installation
 
-1. Instala Python 3.13 con el instalador de python.org. En "Customize installation", elige como carpeta de destino una carpeta llamada `python` dentro de este proyecto (no hace falta añadirlo al PATH). Debe incluir tcl/tk, que la app de ventana necesita.
-2. Abre una consola en la carpeta del proyecto e instala las librerías:
+The `.bat` files and the app expect a Python **inside a folder called `python` next to the files**, that is, `python\python.exe` (and `python\pythonw.exe` for the firewall). That folder is not in the repository. Two ways to solve it:
+
+### Option A: create the `python` folder (nothing needs to change)
+
+1. Install Python 3.13 with the python.org installer. Under "Customize installation", choose as the destination a folder called `python` inside this project (adding it to PATH is not needed). It must include tcl/tk, which the windowed app needs.
+2. Open a console in the project folder and install the libraries:
    `python\python.exe -m pip install -r requirements.txt`
-3. Instala LM Studio y descarga el modelo `qwen/qwen3.5-9b`.
+3. Install LM Studio and download the `qwen/qwen3.5-9b` model.
 
-### Opción B: usar un entorno virtual
+### Option B: use a virtual environment
 
-1. `python -m venv .venv` y luego `.venv\Scripts\python.exe -m pip install -r requirements.txt`
-2. Cambia `python\python.exe` por `.venv\Scripts\python.exe` en estos archivos: `chat.bat`, `Abrir LangGraph Studio.bat`, y la línea `subprocess.Popen([str(CARPETA / "python" / "python.exe"), ...` de `app_escritorio.pyw`. En los `.ps1` de Firewall, la línea `$programas = @("$carpeta\python\python.exe", ...)`.
+1. `python -m venv .venv` and then `.venv\Scripts\python.exe -m pip install -r requirements.txt`
+2. Replace `python\python.exe` with `.venv\Scripts\python.exe` in these files: `chat.bat`, `Abrir LangGraph Studio.bat`, and the line `subprocess.Popen([str(CARPETA / "python" / "python.exe"), ...` of `app_escritorio.pyw`. In the Firewall `.ps1` files, the line `$programas = @("$carpeta\python\python.exe", ...)`.
 
-## Uso
+## Usage
 
-1. Abre LM Studio y carga un modelo, o ejecuta `Iniciar LM Studio.bat` (arranca el servidor y carga `qwen/qwen3.5-9b`; requiere que `lms.exe` esté en `%USERPROFILE%\.lmstudio\bin\`).
-2. Abre la app de ventana. No hay acceso directo en el repositorio; la forma natural es ejecutar `app_escritorio.pyw` con el Python de la carpeta (por ejemplo `python\pythonw.exe app_escritorio.pyw`; este comando no está probado por mí, es lo que se deduce de los archivos).
-3. Elige un agente en el menú de arriba y escribe abajo. A la derecha se ve el grafo del agente.
-4. Alternativa en consola: doble clic en `chat.bat` (usa `agente_herramientas`), o desde una consola `chat.bat agente_simple`.
+1. Open LM Studio and load a model, or run `Iniciar LM Studio.bat` (it starts the server and loads `qwen/qwen3.5-9b`; it requires `lms.exe` to be in `%USERPROFILE%\.lmstudio\bin\`).
+2. Open the windowed app. There is no shortcut in the repository; the natural way is to run `app_escritorio.pyw` with the Python from the folder (for example `python\pythonw.exe app_escritorio.pyw`; I have not tested this command, it is what can be deduced from the files).
+3. Pick an agent in the menu at the top and type at the bottom. On the right you can see the agent's graph.
+4. Console alternative: double-click `chat.bat` (it uses `agente_herramientas`), or from a console `chat.bat agente_simple`.
 
-Agentes incluidos (carpeta `agentes/`):
+Included agents (`agentes/` folder):
 
-| Archivo | Qué hace |
+| File | What it does |
 |---|---|
-| `agente_simple.py` | Chatbot con memoria. |
-| `agente_herramientas.py` | Decide cuándo usar herramientas: calculadora, unidades, fecha. |
-| `agente_equipo.py` | Tres agentes en cadena (investigador, escritor, revisor); le das un tema para un guion de video. |
-| `plantilla_agente.py` | Plantilla para crear el tuyo. |
+| `agente_simple.py` | Chatbot with memory. |
+| `agente_herramientas.py` | Decides when to use tools: calculator, units, date. |
+| `agente_equipo.py` | Three agents in a chain (researcher, writer, reviewer); you give it a topic for a video script. |
+| `plantilla_agente.py` | Template for creating your own. |
 
-Para crear uno: copia `plantilla_agente.py` con otro nombre, cambia el rol y pulsa "Recargar agentes" en la app.
+To create one: copy `plantilla_agente.py` under another name, change the role and click "Recargar agentes" in the app.
 
-Hay una guía en lenguaje simple en [GUIA FACIL.txt](GUIA%20FACIL.txt) y detalles técnicos en [zz_detalles_tecnicos.md](zz_detalles_tecnicos.md).
+There is a plain-language guide in [GUIA FACIL.txt](GUIA%20FACIL.txt) (in Spanish) and technical details in [zz_detalles_tecnicos.md](zz_detalles_tecnicos.md) (in Spanish).
 
-### Claude en vez del modelo local (opcional)
+### Claude instead of the local model (optional)
 
-1. Copia `env.ejemplo` como `.env` (en la misma carpeta).
-2. Pon `PROVEEDOR=anthropic` y tu `ANTHROPIC_API_KEY=...`.
-3. En la app pulsa "Permitir internet…" (y quita el bloqueo del firewall si lo habías puesto).
-4. Para volver a local: `PROVEEDOR=lmstudio`.
+1. Copy `env.ejemplo` as `.env` (in the same folder).
+2. Set `PROVEEDOR=anthropic` and your `ANTHROPIC_API_KEY=...`.
+3. In the app click "Permitir internet…" (and remove the firewall block if you had set it).
+4. To go back to local: `PROVEEDOR=lmstudio`.
 
-Sin `.env` se usa LM Studio en `http://localhost:1234/v1` con el modelo que esté cargado.
+Without `.env`, LM Studio is used at `http://localhost:1234/v1` with whichever model is loaded.
 
-### LangGraph Studio (opcional)
+### LangGraph Studio (optional)
 
-`Abrir LangGraph Studio.bat` (o el botón de la app) arranca `studio.py`, que lanza `langgraph dev` en `127.0.0.1:2024`. Abre una página web (smith.langchain.com) y pide una cuenta gratuita de LangChain; según los avisos del propio proyecto, los agentes y conversaciones se quedan en tu PC y los datos de uso están apagados. Solo para esto necesitas esa cuenta.
+`Abrir LangGraph Studio.bat` (or the app's button) starts `studio.py`, which launches `langgraph dev` at `127.0.0.1:2024`. It opens a web page (smith.langchain.com) and asks for a free LangChain account; according to the project's own notices, the agents and conversations stay on your PC and usage data is turned off. You only need that account for this.
 
-### Scripts de Firewall (opcional)
+### Firewall scripts (optional)
 
-- `Firewall - bloquear internet.ps1` crea reglas de salida en el Firewall de Windows que impiden que el Python de la carpeta `python` (`python.exe` y `pythonw.exe`) se conecte a cualquier dirección que no sea la local (127.0.0.1). **Pide permisos de administrador** (se relanza solo y aparece el aviso de Windows). Con `-IncluirLMStudio` también bloquea los `.exe` de LM Studio en `%LOCALAPPDATA%\Programs\LM Studio`; entonces LM Studio no podrá descargar modelos ni actualizarse.
-- `Firewall - permitir internet.ps1` elimina esas reglas (grupo "Agentes LangGraph"). También pide administrador.
+- `Firewall - bloquear internet.ps1` creates outbound rules in Windows Firewall that prevent the Python in the `python` folder (`python.exe` and `pythonw.exe`) from connecting to any address other than the local one (127.0.0.1). **It asks for administrator permissions** (it relaunches itself and the Windows prompt appears). With `-IncluirLMStudio` it also blocks LM Studio's `.exe` files in `%LOCALAPPDATA%\Programs\LM Studio`; LM Studio will then not be able to download models or update.
+- `Firewall - permitir internet.ps1` removes those rules (group "Agentes LangGraph"). It also asks for administrator.
 
-Si usas la Opción B (venv), los `.ps1` deben apuntar a tu Python o las reglas no servirán de nada.
+If you use Option B (venv), the `.ps1` files must point to your Python or the rules will be useless.
 
-## Privacidad y seguridad
+## Privacy and security
 
-- Todo corre en tu equipo: el modelo (LM Studio) y los agentes.
-- `agentes/red.py` es una guardia de red dentro de Python: solo deja conectar a `127.0.0.1` y bloquea cualquier otra conexión (se puede abrir desde la app, solo durante esa sesión). También desactiva la telemetría y las trazas de LangSmith/LangChain.
-- El Firewall de Windows es una capa extra opcional (ver arriba).
-- LM Studio escucha en `127.0.0.1:1234`; no actives "Serve on Local Network".
-- Si usas Claude, tu texto se envía a Anthropic por internet.
-- La clave de API va **solo** en tu `.env` local, que está en `.gitignore`. Nunca la subas ni la compartas; el repositorio solo trae `env.ejemplo` sin clave.
+- Everything runs on your machine: the model (LM Studio) and the agents.
+- `agentes/red.py` is a network guard inside Python: it only allows connections to `127.0.0.1` and blocks any other connection (it can be opened from the app, only for that session). It also disables LangSmith/LangChain telemetry and tracing.
+- Windows Firewall is an optional extra layer (see above).
+- LM Studio listens on `127.0.0.1:1234`; do not enable "Serve on Local Network".
+- If you use Claude, your text is sent to Anthropic over the internet.
+- The API key goes **only** in your local `.env`, which is in `.gitignore`. Never upload or share it; the repository only ships `env.ejemplo` without a key.
 
-## Créditos y licencias de terceros
+## Credits and third-party licenses
 
-Usa, sin incluirlas, estas librerías (se instalan con `requirements.txt`; cada una con su propia licencia): LangGraph, LangChain (`langchain-core`, `langchain-openai`, `langchain-anthropic`), `langgraph-cli`, Anthropic SDK, OpenAI SDK, entre otras. Además usa LM Studio y los modelos que descargues en él (por ejemplo Qwen), cada uno con sus propias condiciones. Revisa esas licencias antes de redistribuir nada. No he verificado una por una las licencias de las dependencias.
+It uses, without including them, these libraries (installed with `requirements.txt`; each with its own license): LangGraph, LangChain (`langchain-core`, `langchain-openai`, `langchain-anthropic`), `langgraph-cli`, Anthropic SDK, OpenAI SDK, among others. It also uses LM Studio and the models you download in it (for example Qwen), each with its own terms. Review those licenses before redistributing anything. I have not verified the licenses of the dependencies one by one.
 
-## Licencia
+## License
 
-MIT. Ver [LICENSE](LICENSE). Las partes de terceros mantienen sus propias licencias.
+MIT. See [LICENSE](LICENSE). Third-party parts keep their own licenses.
